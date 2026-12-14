@@ -46,6 +46,16 @@ type Copy = {
   supervisor: string;
 };
 
+const LINKS = {
+  teams: "https://teams.microsoft.com/meet/448992435185058?p=fwnlMUcXFrP8shwdCJ",
+  consent: "https://docs.google.com/forms/d/e/1FAIpQLSf8mmOR6dYjktub8qN1BBNsvgFVlEBVipK6GLDGVCm5UePUvA/viewform",
+  feedback: "https://forms.gle/nJbfRsFAVcyacomR7",
+  pdf: "/mmtt-pilot/MMTT_Pilot_Participant_Information_English.pdf",
+};
+
+const a = (href: string, label: string) =>
+  `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+
 const COPY: Record<Lang, Copy> = {
   en: {
     name: "English",
@@ -61,16 +71,16 @@ const COPY: Record<Lang, Copy> = {
     pdf: "Full information sheet",
     pdfNote: "PDF, English",
     whenTitle: "When and where",
-    when: "<strong>Tuesday, 15 December 2026, 13:00–13:50 Japan time</strong> (04:00–04:50 UTC).<br />In person: Room C609, Graduate School of Information Science and Technology.<br />Online: join the briefing on Microsoft Teams (link above).<br />Bring a computer or smartphone with internet access.",
+    when: `<strong>Tuesday, 15 December 2026, 13:00–13:50 Japan time</strong> (04:00–04:50 UTC).<br />In person: Room C609, Graduate School of Information Science and Technology.<br />Online: join the briefing on ${a(LINKS.teams, "Microsoft Teams")}.<br />Bring a computer or smartphone with internet access.`,
     brief: "Briefing",
     briefLen: "10 min",
     rounds: "Chat rounds",
     roundsLen: "about 40 min",
-    survey: "A short feedback survey follows the session.",
+    survey: `After the session, please fill in a short ${a(LINKS.feedback, "feedback survey")}.`,
     beforeTitle: "Before you start",
     before: [
       "Read this page and ask the host about anything unclear.",
-      "Fill in the consent form (link above).",
+      `Fill in the ${a(LINKS.consent, "consent form")} (Google Form).`,
       "Tell the host that you have submitted it. The host then gives you the study link.",
     ],
     noPeek: "Please do not look for the study website or try it before the session.",
@@ -120,16 +130,16 @@ const COPY: Record<Lang, Copy> = {
     pdf: "参加者向け説明書（全文）",
     pdfNote: "PDF・英語",
     whenTitle: "日時と場所",
-    when: "<strong>2026年12月15日（火）13:00–13:50（日本時間）</strong><br />対面：情報科学研究科 C609 教室<br />オンライン：上の Microsoft Teams のリンクから説明会に参加してください。<br />インターネットにつながるパソコンかスマートフォンをお持ちください。",
+    when: `<strong>2026年12月15日（火）13:00–13:50（日本時間）</strong><br />対面：情報科学研究科 C609 教室<br />オンライン：${a(LINKS.teams, "Microsoft Teams")} で説明会に参加してください。<br />インターネットにつながるパソコンかスマートフォンをお持ちください。`,
     brief: "説明",
     briefLen: "10分",
     rounds: "チャット",
     roundsLen: "約40分",
-    survey: "終了後に短いアンケートがあります。",
+    survey: `終了後に短い${a(LINKS.feedback, "アンケート")}にご回答ください。`,
     beforeTitle: "始める前に",
     before: [
       "このページを読み、わからない点は主催者に聞いてください。",
-      "上のリンクから同意書（Google フォーム）に回答してください。",
+      `${a(LINKS.consent, "同意書（Google フォーム）")}に回答してください。`,
       "送信したことを主催者に伝えてください。そのあと研究用サイトのリンクをお渡しします。",
     ],
     noPeek: "実験の前に、研究用サイトを探したり試したりしないでください。",
@@ -179,16 +189,16 @@ const COPY: Record<Lang, Copy> = {
     pdf: "参加者信息说明全文",
     pdfNote: "PDF，英文",
     whenTitle: "时间和地点",
-    when: "<strong>2026 年 12 月 15 日（周二）13:00–13:50（日本时间）</strong>，即北京时间 12:00–12:50。<br />现场：信息科学研究科 C609 教室<br />线上：通过上面的 Microsoft Teams 链接听说明。<br />请准备一台能上网的电脑或手机。",
+    when: `<strong>2026 年 12 月 15 日（周二）13:00–13:50（日本时间）</strong>，即北京时间 12:00–12:50。<br />现场：信息科学研究科 C609 教室<br />线上：通过 ${a(LINKS.teams, "Microsoft Teams")} 听说明。<br />请准备一台能上网的电脑或手机。`,
     brief: "说明",
     briefLen: "10 分钟",
     rounds: "聊天",
     roundsLen: "约 40 分钟",
-    survey: "结束后有一份简短的反馈问卷。",
+    survey: `结束后请填写一份简短的${a(LINKS.feedback, "反馈问卷")}。`,
     beforeTitle: "开始之前",
     before: [
       "阅读本页，有不清楚的地方请问主持人。",
-      "通过上面的链接填写同意书（Google 表单）。",
+      `填写${a(LINKS.consent, "同意书")}（Google 表单）。`,
       "提交后告诉主持人，主持人会给你研究网站的链接。",
     ],
     noPeek: "实验开始前，请不要自行寻找或试用研究网站。",
@@ -228,12 +238,6 @@ const COPY: Record<Lang, Copy> = {
 
 const LANGS: Lang[] = ["en", "ja", "zh"];
 
-const LINKS = {
-  teams: "https://teams.microsoft.com/meet/448992435185058?p=fwnlMUcXFrP8shwdCJ",
-  consent: "https://docs.google.com/forms/d/e/1FAIpQLSf8mmOR6dYjktub8qN1BBNsvgFVlEBVipK6GLDGVCm5UePUvA/viewform",
-  feedback: "https://forms.gle/nJbfRsFAVcyacomR7",
-  pdf: "/mmtt-pilot/MMTT_Pilot_Participant_Information_English.pdf",
-};
 ---
 
 <Layout
@@ -287,11 +291,11 @@ const LINKS = {
             <div class="seg rounds">{c.rounds}<span>{c.roundsLen}</span></div>
           </div>
           <div class="ticks"><span>13:00</span><span class="t10">13:10</span><span>13:50</span></div>
-          <figcaption>{c.survey}</figcaption>
+          <figcaption set:html={c.survey} />
         </figure>
 
         <h2 data-l={l}>{c.beforeTitle}</h2>
-        <ol data-l={l}>{c.before.map(t => <li>{t}</li>)}</ol>
+        <ol data-l={l}>{c.before.map(t => <li set:html={t} />)}</ol>
         <p data-l={l}>{c.noPeek}</p>
 
         <h2 data-l={l}>{c.roundTitle}</h2>
