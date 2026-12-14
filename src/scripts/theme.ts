@@ -2,7 +2,13 @@ const THEME_KEY = "theme";
 const LIGHT = "light";
 const DARK = "dark";
 
+function lockedTheme(): string | null {
+  return document.firstElementChild?.getAttribute("data-theme-lock") ?? null;
+}
+
 function getPreferredTheme(): string {
+  const locked = lockedTheme();
+  if (locked) return locked;
   const stored = localStorage.getItem(THEME_KEY);
   if (stored) return stored;
   return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -64,6 +70,7 @@ document.addEventListener("astro:before-swap", event => {
 window
   .matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change", ({ matches }) => {
+    if (lockedTheme()) return;
     themeValue = matches ? DARK : LIGHT;
     persist();
   });

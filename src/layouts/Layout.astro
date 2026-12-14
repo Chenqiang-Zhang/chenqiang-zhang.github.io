@@ -13,6 +13,8 @@ type Props = {
   ogImage?: string;
   canonicalURL?: string;
   noindex?: boolean;
+  /** Fix the page to one theme, ignoring the visitor's stored choice and system setting. */
+  theme?: "light" | "dark";
 };
 
 const { site } = config;
@@ -23,6 +25,7 @@ const {
   ogImage = resolveDefaultOgImagePath(config),
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   noindex = false,
+  theme: lockedTheme,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
@@ -37,6 +40,7 @@ const rssHref = getRelativeLocaleUrl(
   dir={site.dir ?? "ltr"}
   lang={Astro.currentLocale ?? site.lang}
   class="overflow-y-scroll scroll-smooth"
+  data-theme-lock={lockedTheme}
 >
   <head>
     <meta charset="UTF-8" />
@@ -105,7 +109,8 @@ const rssHref = getRelativeLocaleUrl(
     -->
     <script is:inline>
       (function () {
-        const stored = localStorage.getItem("theme");
+        const locked = document.firstElementChild?.getAttribute("data-theme-lock");
+        const stored = locked || localStorage.getItem("theme");
         const prefersDark = window.matchMedia(
           "(prefers-color-scheme: dark)"
         ).matches;
