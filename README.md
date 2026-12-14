@@ -3,7 +3,7 @@
 个人博客,基于 [Astro](https://astro.build/) + [AstroPaper](https://github.com/satnaing/astro-paper) 主题。
 文章以 Markdown 管理,通过 GitHub Actions 自动构建并部署到 GitHub Pages。
 
-线上地址:<https://chenqiang-zhang.github.io/>
+线上地址:<https://chenqiang.org/>（旧地址 <https://chenqiang-zhang.github.io/> 会自动跳转）
 
 ## 环境要求
 

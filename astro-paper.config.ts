@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://chenqiang-zhang.github.io/",
+    url: "https://chenqiang.org/",
     title: "Chenqiang's Blog",
     description: "Chenqiang 的个人博客 —— 笔记、教程与随笔。",
     author: "Chenqiang Zhang",
