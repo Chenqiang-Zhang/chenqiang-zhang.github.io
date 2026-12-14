@@ -8,6 +8,15 @@ const FLOW_SVG = `<svg viewBox="145 196 998 230" role="img" aria-hidden="true" x
 
 type Lang = "en" | "ja" | "zh";
 type Copy = {
+  linksTitle: string;
+  teams: string;
+  teamsNote: string;
+  consent: string;
+  consentNote: string;
+  feedback: string;
+  feedbackNote: string;
+  pdf: string;
+  pdfNote: string;
   name: string;
   title: string;
   lead: string;
@@ -42,8 +51,17 @@ const COPY: Record<Lang, Copy> = {
     name: "English",
     title: "MMTT Pilot: Participant Information",
     lead: "Thank you for joining our text chat study at The University of Osaka. You will chat one-to-one on a study website. Your partner may be a <strong>human</strong> or an <strong>AI</strong>. We study how people tell the two apart, and how easy the website is to use.",
+    linksTitle: "Links",
+    teams: "Microsoft Teams",
+    teamsNote: "briefing for online participants",
+    consent: "Consent form",
+    consentNote: "Google Form, fill in before we start",
+    feedback: "Feedback survey",
+    feedbackNote: "after the session",
+    pdf: "Full information sheet",
+    pdfNote: "PDF, English",
     whenTitle: "When and where",
-    when: "<strong>Tuesday, 15 December 2026, 13:00–13:50 Japan time</strong> (04:00–04:50 UTC).<br />In person: Room C609, Graduate School of Information Science and Technology.<br />Online: the host will send you the Microsoft Teams link.<br />Bring a computer or smartphone with internet access.",
+    when: "<strong>Tuesday, 15 December 2026, 13:00–13:50 Japan time</strong> (04:00–04:50 UTC).<br />In person: Room C609, Graduate School of Information Science and Technology.<br />Online: join the briefing on Microsoft Teams (link above).<br />Bring a computer or smartphone with internet access.",
     brief: "Briefing",
     briefLen: "10 min",
     rounds: "Chat rounds",
@@ -52,7 +70,7 @@ const COPY: Record<Lang, Copy> = {
     beforeTitle: "Before you start",
     before: [
       "Read this page and ask the host about anything unclear.",
-      "Fill in the consent form (Google Form) the host gives you.",
+      "Fill in the consent form (link above).",
       "Tell the host that you have submitted it. The host then gives you the study link.",
     ],
     noPeek: "Please do not look for the study website or try it before the session.",
@@ -92,8 +110,17 @@ const COPY: Record<Lang, Copy> = {
     name: "日本語",
     title: "MMTT パイロット実験 参加者のみなさまへ",
     lead: "大阪大学のテキストチャット研究にご参加いただき、ありがとうございます。研究用のウェブサイトで、相手と1対1でチャットします。相手は<strong>人間</strong>のこともあれば、<strong>AI</strong> のこともあります。人がこの二つをどう見分けるか、そしてサイトが使いやすいかを調べます。",
+    linksTitle: "リンク",
+    teams: "Microsoft Teams",
+    teamsNote: "オンライン参加の方の説明会",
+    consent: "同意書",
+    consentNote: "Google フォーム・開始前に回答",
+    feedback: "フィードバックアンケート",
+    feedbackNote: "終了後に回答",
+    pdf: "参加者向け説明書（全文）",
+    pdfNote: "PDF・英語",
     whenTitle: "日時と場所",
-    when: "<strong>2026年12月15日（火）13:00–13:50（日本時間）</strong><br />対面：情報科学研究科 C609 教室<br />オンライン：Microsoft Teams のリンクを主催者からお送りします。<br />インターネットにつながるパソコンかスマートフォンをお持ちください。",
+    when: "<strong>2026年12月15日（火）13:00–13:50（日本時間）</strong><br />対面：情報科学研究科 C609 教室<br />オンライン：上の Microsoft Teams のリンクから説明会に参加してください。<br />インターネットにつながるパソコンかスマートフォンをお持ちください。",
     brief: "説明",
     briefLen: "10分",
     rounds: "チャット",
@@ -102,7 +129,7 @@ const COPY: Record<Lang, Copy> = {
     beforeTitle: "始める前に",
     before: [
       "このページを読み、わからない点は主催者に聞いてください。",
-      "主催者から案内される同意書（Google フォーム）に回答してください。",
+      "上のリンクから同意書（Google フォーム）に回答してください。",
       "送信したことを主催者に伝えてください。そのあと研究用サイトのリンクをお渡しします。",
     ],
     noPeek: "実験の前に、研究用サイトを探したり試したりしないでください。",
@@ -142,8 +169,17 @@ const COPY: Record<Lang, Copy> = {
     name: "中文",
     title: "MMTT 试点实验 参加者须知",
     lead: "感谢你参加大阪大学的文字聊天研究。你会在研究网站上与对方一对一聊天。对方可能是<strong>人类</strong>，也可能是 <strong>AI</strong>。我们研究人们怎样分辨两者，以及网站是否好用。",
+    linksTitle: "链接",
+    teams: "Microsoft Teams",
+    teamsNote: "线上参加者听说明用",
+    consent: "同意书",
+    consentNote: "Google 表单，开始前填写",
+    feedback: "反馈问卷",
+    feedbackNote: "结束后填写",
+    pdf: "参加者信息说明全文",
+    pdfNote: "PDF，英文",
     whenTitle: "时间和地点",
-    when: "<strong>2026 年 12 月 15 日（周二）13:00–13:50（日本时间）</strong>，即北京时间 12:00–12:50。<br />现场：信息科学研究科 C609 教室<br />线上：主持人会把 Microsoft Teams 链接发给你。<br />请准备一台能上网的电脑或手机。",
+    when: "<strong>2026 年 12 月 15 日（周二）13:00–13:50（日本时间）</strong>，即北京时间 12:00–12:50。<br />现场：信息科学研究科 C609 教室<br />线上：通过上面的 Microsoft Teams 链接听说明。<br />请准备一台能上网的电脑或手机。",
     brief: "说明",
     briefLen: "10 分钟",
     rounds: "聊天",
@@ -152,7 +188,7 @@ const COPY: Record<Lang, Copy> = {
     beforeTitle: "开始之前",
     before: [
       "阅读本页，有不清楚的地方请问主持人。",
-      "填写主持人提供的同意书（Google 表单）。",
+      "通过上面的链接填写同意书（Google 表单）。",
       "提交后告诉主持人，主持人会给你研究网站的链接。",
     ],
     noPeek: "实验开始前，请不要自行寻找或试用研究网站。",
@@ -191,6 +227,13 @@ const COPY: Record<Lang, Copy> = {
 };
 
 const LANGS: Lang[] = ["en", "ja", "zh"];
+
+const LINKS = {
+  teams: "https://teams.microsoft.com/meet/448992435185058?p=fwnlMUcXFrP8shwdCJ",
+  consent: "https://docs.google.com/forms/d/e/1FAIpQLSf8mmOR6dYjktub8qN1BBNsvgFVlEBVipK6GLDGVCm5UePUvA/viewform",
+  feedback: "https://forms.gle/nJbfRsFAVcyacomR7",
+  pdf: "/mmtt-pilot/MMTT_Pilot_Participant_Information_English.pdf",
+};
 ---
 
 <Layout
@@ -225,6 +268,16 @@ const LANGS: Lang[] = ["en", "ja", "zh"];
         <>
         <h1 data-l={l} lang={l === "zh" ? "zh-CN" : l}>{c.title}</h1>
         <p data-l={l} class="lead" set:html={c.lead} />
+
+        <section data-l={l} class="links" aria-label={c.linksTitle}>
+          <h2>{c.linksTitle}</h2>
+          <ul>
+            <li><a href={LINKS.teams} target="_blank" rel="noopener noreferrer">{c.teams}</a><span>{" — " + c.teamsNote}</span></li>
+            <li><a href={LINKS.consent} target="_blank" rel="noopener noreferrer">{c.consent}</a><span>{" — " + c.consentNote}</span></li>
+            <li><a href={LINKS.feedback} target="_blank" rel="noopener noreferrer">{c.feedback}</a><span>{" — " + c.feedbackNote}</span></li>
+            <li><a href={LINKS.pdf} target="_blank" rel="noopener">{c.pdf}</a><span>{" — " + c.pdfNote}</span></li>
+          </ul>
+        </section>
 
         <h2 data-l={l}>{c.whenTitle}</h2>
         <p data-l={l} set:html={c.when} />
@@ -297,6 +350,24 @@ const LANGS: Lang[] = ["en", "ja", "zh"];
 </Layout>
 
 <style is:global>
+  .mp .links {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 1.1rem 0.6rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+  .mp .links h2 {
+    margin: 0.4rem 0;
+    font-size: 1.05em;
+  }
+  .mp .links ul {
+    margin: 0;
+  }
+  .mp .links li span {
+    font-size: 0.9em;
+    color: var(--muted-foreground);
+  }
+
   .mp {
     padding-top: 1.5rem;
     padding-bottom: 3rem;
